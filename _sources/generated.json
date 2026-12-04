@@ -106,7 +106,7 @@
     },
     "ddc-source-lsp": {
         "cargoLock": null,
-        "date": "2026-10-31",
+        "date": "2026-12-01",
         "extract": null,
         "name": "ddc-source-lsp",
         "passthru": null,
@@ -118,12 +118,12 @@
             "name": null,
             "owner": "Shougo",
             "repo": "ddc-source-lsp",
-            "rev": "a58e947ba780cf6a46dc353c3bea41e15dfc8777",
-            "sha256": "sha256-Hr3srWmgwT8uQVwi0pAv9qFiQ0FGaZh0cS3xgpfoW3k=",
+            "rev": "62bdfd30f190e830430a28f926afe7d9f1dc9846",
+            "sha256": "sha256-6Z7Lo79bl8y/+P3e6Z3WtlMMXDqW4BhyoAUDtlCC5uo=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "a58e947ba780cf6a46dc353c3bea41e15dfc8777"
+        "version": "62bdfd30f190e830430a28f926afe7d9f1dc9846"
     },
     "ddc-ui-pum": {
         "cargoLock": null,
@@ -190,7 +190,7 @@
     },
     "ddu-kind-file": {
         "cargoLock": null,
-        "date": "2026-10-31",
+        "date": "2026-12-02",
         "extract": null,
         "name": "ddu-kind-file",
         "passthru": null,
@@ -202,12 +202,12 @@
             "name": null,
             "owner": "Shougo",
             "repo": "ddu-kind-file",
-            "rev": "294359d65763ca517a7c6241f0d0b680664cd3b4",
-            "sha256": "sha256-CrBLeTttxiShrlzEj7BAxNS9JscBppenjmcYqhm7p54=",
+            "rev": "0360d94a0fe63e92fcb5ea07d2398eb60686e703",
+            "sha256": "sha256-epuwN8ZmKGu4WWDpPB82g7I5xBza2tG93cQKkl/ERbM=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "294359d65763ca517a7c6241f0d0b680664cd3b4"
+        "version": "0360d94a0fe63e92fcb5ea07d2398eb60686e703"
     },
     "ddu-source-file_rec": {
         "cargoLock": null,
@@ -232,7 +232,7 @@
     },
     "ddu-ui-ff": {
         "cargoLock": null,
-        "date": "2026-10-31",
+        "date": "2026-12-01",
         "extract": null,
         "name": "ddu-ui-ff",
         "passthru": null,
@@ -244,12 +244,12 @@
             "name": null,
             "owner": "Shougo",
             "repo": "ddu-ui-ff",
-            "rev": "2a9664841a3756dd259b6e0e86c4db13e31825a2",
-            "sha256": "sha256-pVQrWq0/9gjTeB1bCG1POcOm25S3Log0+Retzzbe5dE=",
+            "rev": "40f4e67a45a9daa35c8df1c8f45a84bba5500124",
+            "sha256": "sha256-z/AN1DYUQ7Axpjq+yOeCiWEFnuWYquvMcZkUYxSa1pk=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "2a9664841a3756dd259b6e0e86c4db13e31825a2"
+        "version": "40f4e67a45a9daa35c8df1c8f45a84bba5500124"
     },
     "ddu.vim": {
         "cargoLock": null,
@@ -316,7 +316,7 @@
     },
     "nvim-lspconfig": {
         "cargoLock": null,
-        "date": "2026-11-25",
+        "date": "2026-12-02",
         "extract": null,
         "name": "nvim-lspconfig",
         "passthru": null,
@@ -328,12 +328,12 @@
             "name": null,
             "owner": "neovim",
             "repo": "nvim-lspconfig",
-            "rev": "76f4cafc49677a34dc8ad8142b773d78ab4a041e",
-            "sha256": "sha256-LfBjsXCsgd76Ey6327+mfHMFch1Olmo1fCJN/YFoFys=",
+            "rev": "06aa01dd2fbc5ae0b0da17789c04d1a2c793e731",
+            "sha256": "sha256-kI1hlhaOBm4iLaEnjLZIFJjDydjIMV4wlFRAvYaHK6A=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "76f4cafc49677a34dc8ad8142b773d78ab4a041e"
+        "version": "06aa01dd2fbc5ae0b0da17789c04d1a2c793e731"
     },
     "nvim-treesitter": {
         "cargoLock": null,
@@ -379,7 +379,7 @@
     },
     "tree-sitter-lean": {
         "cargoLock": null,
-        "date": "2026-11-24",
+        "date": "2026-12-01",
         "extract": null,
         "name": "tree-sitter-lean",
         "passthru": null,
@@ -391,12 +391,12 @@
             "name": null,
             "owner": "Julian",
             "repo": "tree-sitter-lean",
-            "rev": "f35fa9b1ad3edd22c2b07b61f569a6d9c8e07d6e",
-            "sha256": "sha256-jGf+Fb/etKZMISudpKG+a0AS+q8meX29Q6KlRIHZnQY=",
+            "rev": "eb87b4b1387e7962652075f5d1506119a8dfdea4",
+            "sha256": "sha256-A0TfvO3C6X/9iqrONhIEFC2UFbDMKwlf4GQWNvHvdXs=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "f35fa9b1ad3edd22c2b07b61f569a6d9c8e07d6e"
+        "version": "eb87b4b1387e7962652075f5d1506119a8dfdea4"
     },
     "zsh-syntax-highlighting": {
         "cargoLock": null,

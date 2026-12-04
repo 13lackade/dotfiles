@@ -215,8 +215,9 @@ hl.config({
 
 hl.config({
     misc = {
-        force_default_wallpaper = -1,    -- Set to 0 or 1 to disable the anime mascot wallpapers
-        disable_hyprland_logo   = false, -- If true disables the random hyprland logo / anime girl background. :(
+        -- QuickShell provides the desktop background.
+        disable_hyprland_logo    = true,
+        disable_splash_rendering = true,
     },
 })
 
@@ -279,7 +280,7 @@ hl.bind("Super_L", hl.dsp.exec_cmd(menu), { release = true })
 hl.bind("Super_R", hl.dsp.exec_cmd(menu), { release = true })
 
 -- Save a selected region and copy it to the clipboard.
-hl.bind("Print", hl.dsp.exec_cmd('hyprshot -m region -o "$HOME/Pictures/Screenshots"'))
+hl.bind("Print", hl.dsp.exec_cmd('hyprshot --freeze -m region -o "$HOME/Pictures/Screenshots"'))
 
 -- Example binds, see https://wiki.hypr.land/configuring/core/binds/ for more
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))

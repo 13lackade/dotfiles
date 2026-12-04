@@ -23,8 +23,16 @@ vim.api.nvim_create_autocmd('User', {
 })
 
 vim.api.nvim_create_autocmd('FileType', {
-    pattern = "*",
-    callback = function()
-        pcall(vim.treesitter.start)
+    callback = function(ev)
+        local started = pcall(vim.treesitter.start, ev.buf)
+        if not started or ev.match == 'yaml' then
+            return
+        end
+
+        local lang = vim.treesitter.language.get_lang(ev.match) or ev.match
+        local ok, query = pcall(vim.treesitter.query.get, lang, 'indents')
+        if ok and query then
+            vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        end
     end,
 })
