@@ -11,6 +11,7 @@
     firefox
     slack
     discord
+    brave
 
     xdg-utils
     brightnessctl

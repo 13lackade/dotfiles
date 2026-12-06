@@ -200,15 +200,15 @@
   };
   nvim-treesitter = {
     pname = "nvim-treesitter";
-    version = "d3b72927d068ca6d30a7e2abf2eea660a14414a9";
+    version = "5cd21b87616e532f40c0dea11ec35b42e3301d17";
     src = fetchFromGitHub {
       owner = "nvim-treesitter";
       repo = "nvim-treesitter";
-      rev = "d3b72927d068ca6d30a7e2abf2eea660a14414a9";
+      rev = "5cd21b87616e532f40c0dea11ec35b42e3301d17";
       fetchSubmodules = false;
-      sha256 = "sha256-PhCJEs5Ewowhc3PLIFFZboab9diuBsUpDCC4DbBZMcY=";
+      sha256 = "sha256-JPTnSI554BTEy/xlYHvS9Bwb1EBn4Q2foMtuLpo+RIo=";
     };
-    date = "2026-11-30";
+    date = "2026-12-05";
   };
   "pum.vim" = {
     pname = "pum.vim";

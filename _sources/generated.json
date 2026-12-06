@@ -337,7 +337,7 @@
     },
     "nvim-treesitter": {
         "cargoLock": null,
-        "date": "2026-11-30",
+        "date": "2026-12-05",
         "extract": null,
         "name": "nvim-treesitter",
         "passthru": null,
@@ -349,12 +349,12 @@
             "name": null,
             "owner": "nvim-treesitter",
             "repo": "nvim-treesitter",
-            "rev": "d3b72927d068ca6d30a7e2abf2eea660a14414a9",
-            "sha256": "sha256-PhCJEs5Ewowhc3PLIFFZboab9diuBsUpDCC4DbBZMcY=",
+            "rev": "5cd21b87616e532f40c0dea11ec35b42e3301d17",
+            "sha256": "sha256-JPTnSI554BTEy/xlYHvS9Bwb1EBn4Q2foMtuLpo+RIo=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "d3b72927d068ca6d30a7e2abf2eea660a14414a9"
+        "version": "5cd21b87616e532f40c0dea11ec35b42e3301d17"
     },
     "pum.vim": {
         "cargoLock": null,
