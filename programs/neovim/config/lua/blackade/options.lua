@@ -14,3 +14,5 @@ vim.opt.clipboard = 'unnamedplus'
 vim.opt.fillchars:append({ eob = ' ' })
 
 vim.opt.signcolumn = 'yes'
+
+vim.opt.sidescrolloff = 15
