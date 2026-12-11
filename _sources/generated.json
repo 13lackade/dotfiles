@@ -400,7 +400,7 @@
     },
     "zsh-syntax-highlighting": {
         "cargoLock": null,
-        "date": "2026-10-09",
+        "date": "2026-12-09",
         "extract": null,
         "name": "zsh-syntax-highlighting",
         "passthru": null,
@@ -412,11 +412,11 @@
             "name": null,
             "owner": "zsh-users",
             "repo": "zsh-syntax-highlighting",
-            "rev": "e6683f20e5c38d3e5447f45845d04ddda75d0f23",
-            "sha256": "sha256-ekCMmobd/OaCYStIoEx0l0HEn+6cD98jPlG8lMLl5bQ=",
+            "rev": "71cc62871d79f0e68bfd6ccecbc624bb1a0ebbc2",
+            "sha256": "sha256-xjJiPSuwxkKkcjT0w1zd4U4KmKG+Jh2s+vVuwvaR5Zk=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "e6683f20e5c38d3e5447f45845d04ddda75d0f23"
+        "version": "71cc62871d79f0e68bfd6ccecbc624bb1a0ebbc2"
     }
 }

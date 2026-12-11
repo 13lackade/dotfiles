@@ -236,14 +236,14 @@
   };
   zsh-syntax-highlighting = {
     pname = "zsh-syntax-highlighting";
-    version = "e6683f20e5c38d3e5447f45845d04ddda75d0f23";
+    version = "71cc62871d79f0e68bfd6ccecbc624bb1a0ebbc2";
     src = fetchFromGitHub {
       owner = "zsh-users";
       repo = "zsh-syntax-highlighting";
-      rev = "e6683f20e5c38d3e5447f45845d04ddda75d0f23";
+      rev = "71cc62871d79f0e68bfd6ccecbc624bb1a0ebbc2";
       fetchSubmodules = false;
-      sha256 = "sha256-ekCMmobd/OaCYStIoEx0l0HEn+6cD98jPlG8lMLl5bQ=";
+      sha256 = "sha256-xjJiPSuwxkKkcjT0w1zd4U4KmKG+Jh2s+vVuwvaR5Zk=";
     };
-    date = "2026-10-09";
+    date = "2026-12-09";
   };
 }
