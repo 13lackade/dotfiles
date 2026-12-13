@@ -188,39 +188,39 @@
   };
   nvim-lspconfig = {
     pname = "nvim-lspconfig";
-    version = "06aa01dd2fbc5ae0b0da17789c04d1a2c793e731";
+    version = "6b6f65de414c5e5962ce4f68e2a73bb4affcf334";
     src = fetchFromGitHub {
       owner = "neovim";
       repo = "nvim-lspconfig";
-      rev = "06aa01dd2fbc5ae0b0da17789c04d1a2c793e731";
+      rev = "6b6f65de414c5e5962ce4f68e2a73bb4affcf334";
       fetchSubmodules = false;
-      sha256 = "sha256-kI1hlhaOBm4iLaEnjLZIFJjDydjIMV4wlFRAvYaHK6A=";
+      sha256 = "sha256-9FtInUldIIDxXCew22dyiQU8aRH5y5e2XRvgSeuUorU=";
     };
-    date = "2026-12-02";
+    date = "2026-12-13";
   };
   nvim-treesitter = {
     pname = "nvim-treesitter";
-    version = "a7250f678e38943f12cd72c6d962ad564626c0aa";
+    version = "194492ac65136f5ad94e1815624cc8c2c59851c1";
     src = fetchFromGitHub {
       owner = "nvim-treesitter";
       repo = "nvim-treesitter";
-      rev = "a7250f678e38943f12cd72c6d962ad564626c0aa";
+      rev = "194492ac65136f5ad94e1815624cc8c2c59851c1";
       fetchSubmodules = false;
-      sha256 = "sha256-8gh5e999a6qPcdVouqFAxrNJ8s8ItYZCV8Jz4lsQqko=";
+      sha256 = "sha256-Rw3NbqtgvwuOHHBVzz7SvJDqjNGvSNUhtoWbUxCjf7Q=";
     };
-    date = "2026-12-08";
+    date = "2026-12-12";
   };
   "pum.vim" = {
     pname = "pum.vim";
-    version = "66ee6705905e733345435dad1729081198b64ac2";
+    version = "e6ed23026e4839a2f3fd0122cad97f4f32c627f9";
     src = fetchFromGitHub {
       owner = "Shougo";
       repo = "pum.vim";
-      rev = "66ee6705905e733345435dad1729081198b64ac2";
+      rev = "e6ed23026e4839a2f3fd0122cad97f4f32c627f9";
       fetchSubmodules = false;
-      sha256 = "sha256-k6dBRsQVN/yGoYdpwH1W3rKyovbZfhvujKvOR1gIEek=";
+      sha256 = "sha256-AN0rMVApbHJ9AW1NGvLYRH7v5F8pHq11xIqOL1vMfgE=";
     };
-    date = "2026-12-08";
+    date = "2026-12-11";
   };
   tree-sitter-lean = {
     pname = "tree-sitter-lean";
@@ -236,14 +236,14 @@
   };
   zsh-syntax-highlighting = {
     pname = "zsh-syntax-highlighting";
-    version = "71cc62871d79f0e68bfd6ccecbc624bb1a0ebbc2";
+    version = "0c549153c86faeac6078497c9c34a4abb11da001";
     src = fetchFromGitHub {
       owner = "zsh-users";
       repo = "zsh-syntax-highlighting";
-      rev = "71cc62871d79f0e68bfd6ccecbc624bb1a0ebbc2";
+      rev = "0c549153c86faeac6078497c9c34a4abb11da001";
       fetchSubmodules = false;
-      sha256 = "sha256-xjJiPSuwxkKkcjT0w1zd4U4KmKG+Jh2s+vVuwvaR5Zk=";
+      sha256 = "sha256-PZpGR5kP5SBBnhKEzxtjEA2jWM8xUAGURkyoommG9J4=";
     };
-    date = "2026-12-09";
+    date = "2026-12-12";
   };
 }
