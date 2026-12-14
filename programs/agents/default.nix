@@ -9,6 +9,7 @@
   home.packages = with pkgs; [
     antigravity-cli
     inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.codex
+    inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.chatgpt
     github-copilot-cli
 
     fd

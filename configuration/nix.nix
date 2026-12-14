@@ -1,14 +1,25 @@
-{ ... }:
+{ config, pkgs, ... }:
 {
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"
   ];
 
-  nix.gc = {
-    automatic = true;
-    dates = "daily";
-    options = "--delete-older-than 7d";
+  systemd.timers.nix-store-maintenance = {
+    wantedBy = [ "timers.target" ];
+    timerConfig = {
+      OnCalendar = "daily";
+      Persistent = true;
+    };
+  };
+
+  systemd.services.nix-store-maintenance = {
+    description = "Prune old Nix generations and reclaim store space";
+    path = [ config.nix.package ];
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${pkgs.python3}/bin/python3 ${./nix-store-maintenance.py}";
+    };
   };
 
   nix.settings = {
