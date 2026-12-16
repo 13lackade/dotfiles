@@ -176,27 +176,27 @@
   };
   "lean.nvim" = {
     pname = "lean.nvim";
-    version = "c5ee3a933a349dbda2c33f687481745c48b0d093";
+    version = "22a6cf97b18b10c04cff1d1f48c777c12f26cd98";
     src = fetchFromGitHub {
       owner = "Julian";
       repo = "lean.nvim";
-      rev = "c5ee3a933a349dbda2c33f687481745c48b0d093";
+      rev = "22a6cf97b18b10c04cff1d1f48c777c12f26cd98";
       fetchSubmodules = false;
-      sha256 = "sha256-AQ3dUJbZ++xvzxZw5u7jUmvwkPHLfhpWJC6ibLxw6KI=";
+      sha256 = "sha256-Fi4xqSaKqJiB3uwXEgqjuzEEIXWgVeBcTDLZxItE5us=";
     };
-    date = "2026-12-07";
+    date = "2026-12-14";
   };
   nvim-lspconfig = {
     pname = "nvim-lspconfig";
-    version = "6b6f65de414c5e5962ce4f68e2a73bb4affcf334";
+    version = "4a70d93bc331b7f6625072a3a688b3c2fffe0189";
     src = fetchFromGitHub {
       owner = "neovim";
       repo = "nvim-lspconfig";
-      rev = "6b6f65de414c5e5962ce4f68e2a73bb4affcf334";
+      rev = "4a70d93bc331b7f6625072a3a688b3c2fffe0189";
       fetchSubmodules = false;
-      sha256 = "sha256-9FtInUldIIDxXCew22dyiQU8aRH5y5e2XRvgSeuUorU=";
+      sha256 = "sha256-LOWZCtiFWZ9LUUd67OxDZC9BMoboVLUYqhLLLO5EkBI=";
     };
-    date = "2026-12-13";
+    date = "2026-12-15";
   };
   nvim-treesitter = {
     pname = "nvim-treesitter";
