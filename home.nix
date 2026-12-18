@@ -32,7 +32,7 @@
     ./programs/agents
   ]
   ++ lib.optionals (!standalone) [
-    ./programs/desktop
+    ./programs/shojiwm
     ./programs/quickshell
     ./programs/skk.nix
     ./programs/zen.nix

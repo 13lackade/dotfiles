@@ -6,7 +6,7 @@
 
   imports = [
     ./configuration.nix
-    ./desktop.nix
+    ./shojiwm.nix
     ./nix.nix
     ./boot.nix
     ./networking.nix

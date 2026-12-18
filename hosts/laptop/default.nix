@@ -1,3 +1,4 @@
+{ pkgs, ... }:
 {
   _module.args = {
     host = "laptop";
