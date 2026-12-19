@@ -37,5 +37,6 @@
     ./programs/skk.nix
     ./programs/zen.nix
     ./programs/fontconfig.nix
+    ./programs/zoom.nix
   ];
 }

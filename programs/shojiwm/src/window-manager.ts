@@ -158,6 +158,29 @@ const TILE_DRAG_WORKSPACE_SWITCH_INTERVAL_MS = 420;
 const TILE_GAP = 12;
 const TILE_MARGIN = 12;
 const TILE_MIN_WIDTH = 240;
+
+function isScreenSharePicker(window: WaylandWindow): boolean {
+  const title = window.title();
+  return !window.appId() && (
+    title === "ShojiWM — Pick a source" ||
+    title === "ShojiWM — ソースを選択"
+  );
+}
+
+export function isZoomSharingPopup(window: WaylandWindow): boolean {
+  if (window.appId()?.toLowerCase() !== "zoom") {
+    return false;
+  }
+  const title = window.title();
+  return title === "as_toolbar" || title === "zoom_linux_float_video_window" ||
+    title === "zoom";
+}
+
+function isTileableWindow(window: WaylandWindow): boolean {
+  return window.isResizable() && !window.isTransient() &&
+    !isScreenSharePicker(window) && !isZoomSharingPopup(window);
+}
+
 const MANAGED_WINDOW_ONLY_REBUILD_SUPPRESSION = {
   allowManagedWindowOnly: true,
   onViolation: "fallback-last",
@@ -555,13 +578,12 @@ export class HybridWindowManager {
     this.untrackWindowTileability(window.id);
     this.tileabilityByWindowId.set(
       window.id,
-      window.isResizable.peek() && !window.isTransient.peek(),
+      isTileableWindow(window),
     );
 
     const onChange = () => {
       const wasTileable = this.tileabilityByWindowId.get(window.id);
-      const isTileable =
-        window.isResizable.peek() && !window.isTransient.peek();
+      const isTileable = isTileableWindow(window);
       if (wasTileable === undefined || wasTileable === isTileable) {
         return;
       }
@@ -581,9 +603,13 @@ export class HybridWindowManager {
 
     const unsubscribeResizable = window.isResizable.subscribe(onChange);
     const unsubscribeTransient = window.isTransient.subscribe(onChange);
+    const unsubscribeTitle = window.title.subscribe(onChange);
+    const unsubscribeAppId = window.appId.subscribe(onChange);
     this.tileabilitySubscriptionsByWindowId.set(window.id, () => {
       unsubscribeResizable();
       unsubscribeTransient();
+      unsubscribeTitle();
+      unsubscribeAppId();
     });
   }
 
@@ -732,7 +758,7 @@ export class HybridWindowManager {
     // A floating window must commit its natural client size before it can be
     // centered. Using the pre-commit geometry here feeds the degenerate-size
     // fallback into the initial configure and makes fixed-size dialogs huge.
-    if (!window.isResizable.peek() || window.isTransient.peek()) {
+    if (!isTileableWindow(window)) {
       return true;
     }
 
@@ -3728,6 +3754,8 @@ export class Workspace {
       window.state[WINDOW_STATE_HIDDEN_BY_MAXIMIZE].set(
         maximized !== undefined &&
           window !== maximized &&
+          !isScreenSharePicker(window) &&
+          !isZoomSharingPopup(window) &&
           !this.areTransientRelatives(window, maximized),
       );
     }
@@ -4108,7 +4136,7 @@ export class Workspace {
   }
 
   public shouldTile(window: WaylandWindow): boolean {
-    return window.isResizable() && !window.isTransient();
+    return isTileableWindow(window);
   }
 
   public reclassifyWindow(window: WaylandWindow, wasTileable: boolean) {
@@ -4433,9 +4461,21 @@ export class Workspace {
     // 50px is a conservative threshold that no real app's natural size ever
     // falls under.
     const DEGENERATE_SIZE_PX = 50;
-    if (width < DEGENERATE_SIZE_PX || height < DEGENERATE_SIZE_PX) {
+    if (
+      !isZoomSharingPopup(window) &&
+      (width < DEGENERATE_SIZE_PX || height < DEGENERATE_SIZE_PX)
+    ) {
       width = Math.round(logicalWidth * 0.6);
       height = Math.round(logicalHeight * 0.7);
+    }
+
+    if (isZoomSharingPopup(window) && window.title() === "as_toolbar") {
+      return {
+        x: logicalX + Math.max(0, (logicalWidth - width) / 2),
+        y: logicalY,
+        width,
+        height,
+      };
     }
 
     return {

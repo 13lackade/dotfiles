@@ -14,6 +14,8 @@ import {
   dualKawaseBlur,
   type SSDStyle,
   type WaylandWindow,
+  createWindowState,
+  type PollHandle,
   computed,
   useState,
   shaderStage,
@@ -30,6 +32,7 @@ import { createIpcServer } from "shoji_wm/ipc";
 import { displayScale, type PhysicalSize } from "./display-scale";
 import {
   HybridWindowManager,
+  isZoomSharingPopup,
   TITLEBAR_HEIGHT,
   WINDOW_BORDER_PX,
   WINDOW_STATE_FULLSCREEN,
@@ -63,6 +66,24 @@ COMPOSITOR.cursor.configure({
   size: 24,
 });
 
+function hideZoomTitlebar(window: WaylandWindow): boolean {
+  if (window.appId()?.toLowerCase() !== "zoom") {
+    return false;
+  }
+
+  const title = window.title();
+  if (title.endsWith("Zoom Meeting")) {
+    return false;
+  }
+
+  return (
+    title === "Meeting" ||
+    title.startsWith("Zoom Workplace") ||
+    isZoomSharingPopup(window) ||
+    window.isTransient()
+  );
+}
+
 COMPOSITOR.window.decoration.configure((_window, context) => {
   return { mode: context.clientPreference ?? "server" };
 });
@@ -74,6 +95,10 @@ const FLOATING_WINDOW_Z_INDEX_BASE = 1_500_000_000;
 const WINDOW_STACK_Z_INDEX_RANGE = 100_000_000;
 const FOCUSED_TILED_WINDOW_Z_INDEX = 1_000_000_000;
 const REORDERING_TILED_WINDOW_Z_INDEX = -2_000_000_000;
+const zoomMeetingPolls = new Map<string, PollHandle>();
+const ZOOM_GEOMETRY_REFRESH = createWindowState<number>("zoomGeometryRefresh", {
+  default: 0,
+});
 
 COMPOSITOR.onDisable((event) => {
   if (event.isReloading) {
@@ -81,6 +106,10 @@ COMPOSITOR.onDisable((event) => {
     event.persist(HOT_RELOAD_WINDOW_MANAGER_STATE, snapshot);
   }
   HYBRID_WINDOW_MANAGER.dispose();
+  for (const poll of zoomMeetingPolls.values()) {
+    poll.cancel();
+  }
+  zoomMeetingPolls.clear();
 });
 
 COMPOSITOR.onEnable((event) => {
@@ -630,6 +659,8 @@ COMPOSITOR.event.onStartClose((window) => {
 });
 
 COMPOSITOR.event.onClose((window) => {
+  zoomMeetingPolls.get(window.id)?.cancel();
+  zoomMeetingPolls.delete(window.id);
   HYBRID_WINDOW_MANAGER.onClose(window);
   scheduleWorkspaceBroadcast();
 });
@@ -713,22 +744,47 @@ COMPOSITOR.event.onWindowActivateRequest((event) => {
 
 function naturalRootRect(window: WaylandWindow): ManagedWindowRect {
   const client = window.position;
+  const titlebarHeight = hideZoomTitlebar(window) ? 0 : TITLEBAR_HEIGHT;
   return {
     x: client.x - WINDOW_BORDER_PX,
-    y: client.y - TITLEBAR_HEIGHT - WINDOW_BORDER_PX,
+    y: client.y - titlebarHeight - WINDOW_BORDER_PX,
     width: client.width + WINDOW_BORDER_PX * 2,
-    height: client.height + TITLEBAR_HEIGHT + WINDOW_BORDER_PX * 2,
+    height: client.height + titlebarHeight + WINDOW_BORDER_PX * 2,
   };
 }
 
 COMPOSITOR.window.composition = (window: WaylandWindow) => {
+  const isZoomMeeting =
+    window.appId()?.toLowerCase() === "zoom" && window.title() === "Meeting";
+  if (isZoomMeeting) {
+    // The runtime does not refresh window geometry on every client commit.
+    // Reevaluate only this visible meeting so client-driven resizes are noticed.
+    window.state[ZOOM_GEOMETRY_REFRESH]();
+    if (!zoomMeetingPolls.has(window.id)) {
+      zoomMeetingPolls.set(
+        window.id,
+        window.createPoll(120, ({ nowMs }) => {
+          if (
+            window.state[WINDOW_STATE_WORKSPACE_VISIBLE]() &&
+            !window.state[WINDOW_STATE_MINIMIZED]()
+          ) {
+            window.state[ZOOM_GEOMETRY_REFRESH].set(nowMs);
+          }
+        }, { dirty: "none" }),
+      );
+    }
+  } else {
+    zoomMeetingPolls.get(window.id)?.cancel();
+    zoomMeetingPolls.delete(window.id);
+  }
   const decoration = window.decoration();
   const useClientDecoration =
-    decoration.mode === "client" &&
-    !(
-      decoration.clientPreference === "server" &&
-      decoration.configuredMode === "server"
-    );
+    hideZoomTitlebar(window) ||
+    (decoration.mode === "client" &&
+      !(
+        decoration.clientPreference === "server" &&
+        decoration.configuredMode === "server"
+      ));
   const workspaceVisible = window.state[WINDOW_STATE_WORKSPACE_VISIBLE];
   const workspaceOffsetY = window.state[WINDOW_STATE_WORKSPACE_OFFSET_Y];
   const workspaceOpacity = window.state[WINDOW_STATE_WORKSPACE_OPACITY];
@@ -743,11 +799,21 @@ COMPOSITOR.window.composition = (window: WaylandWindow) => {
     };
   });
   const forceRectSize = computed(
-    () => window.isResizable() && !window.isTransient(),
+    () => window.isResizable() && !window.isTransient() && !isZoomSharingPopup(window),
   );
 
-  // force no corner rounding CSD
-  const tiled = true;
+  // Zoom resizes its surface when toggling meeting panels. A change in the
+  // xdg_toplevel tiled state sends a new configure for the managed size.
+  const tiled = computed(() => {
+    if (!isZoomMeeting) {
+      return true;
+    }
+    const borderWidth = window.state[WINDOW_STATE_FULLSCREEN]()
+      ? 0
+      : WINDOW_BORDER_PX * 2;
+    const clientWidth = managedRect().width - borderWidth;
+    return Math.abs(window.position.width - clientWidth) <= 2;
+  });
 
   const stackZIndex = HYBRID_WINDOW_MANAGER.getWindowZIndex(window);
   const zIndex = computed(() => {
